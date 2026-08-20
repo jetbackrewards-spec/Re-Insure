@@ -172,11 +172,11 @@
     </div>
 
     <!-- IMPORTANT: Replace YOUR_FORMSPREE_ENDPOINT with the real one from Formspree -->
-    <form action="https://formspree.io/f/YOUR_FORMSPREE_ENDPOINT" method="POST" enctype="multipart/form-data" class="space-y-5">
+    <form action="https://formspree.io/f/maewvekz" method="POST" enctype="multipart/form-data" class="space-y-5">
       
       <!-- Hidden fields so you know where it came from -->
       <input type="hidden" name="_subject" value="New Re-Insure Refund Request">
-      <input type="hidden" name="_next" value="https://YOUR-USERNAME.github.io/re-insure/?submitted=true">
+      <input type="hidden" name="_next" value="https://jetbackrewards-spec.github.io/re-insure/?submitted=true">
       <input type="text" name="_gotcha" style="display:none"> <!-- spam protection -->
 
       <div>
@@ -300,6 +300,11 @@
       alert('Refund request submitted! (This is a demo – connect to a backend or Google Form later)');
       // Later you can send the form data to a Google Form, Formspree, Supabase, etc.
     }
-  </script>
+  </script>// Show success message after Formspree redirect
+if (window.location.search.includes('submitted=true')) {
+  alert('✅ Your refund request has been submitted successfully! We will process it shortly.');
+  // Clean the URL
+  window.history.replaceState({}, document.title, window.location.pathname);
+}
 </body>
 </html>
