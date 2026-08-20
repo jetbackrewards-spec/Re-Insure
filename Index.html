@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Re-Insure – Travel Insurance Cashback</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#22c55e',      // bright green
+            dark: '#0a0a0a',
+            card: '#121212',
+            accent: '#eab308',     // yellow
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background: #0a0a0a; color: white; font-family: system-ui, -apple-system, sans-serif; }
+    .screen { display: none; }
+    .screen.active { display: block; }
+    .menu-open { transform: translateX(0) !important; }
+  </style>
+</head>
+<body class="min-h-screen bg-dark text-white">
+
+  <!-- SIDE MENU -->
+  <div id="sideMenu" class="fixed inset-y-0 left-0 w-72 bg-black z-50 transform -translate-x-full transition-transform duration-300 border-r border-gray-800">
+    <div class="flex items-center justify-between p-5 border-b border-gray-800">
+      <h2 class="text-primary text-xl font-bold">Re-Insure</h2>
+      <button onclick="closeMenu()" class="text-gray-400 text-2xl">&times;</button>
+    </div>
+    <nav class="p-4 space-y-1">
+      <button onclick="showScreen('home'); closeMenu()" class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary font-medium">Book Now</button>
+      <a href="YOUR_EKTA_AFFILIATE_LINK_HERE" target="_blank" class="block py-3 px-4 rounded-lg hover:bg-gray-900 text-primary font-medium">EKTA Insurance</a>
+      <div class="border-t border-gray-800 my-3"></div>
+      <button onclick="showScreen('about'); closeMenu()" class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary">About Us</button>
+      <button onclick="showScreen('privacy'); closeMenu()" class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary">Privacy Policy</button>
+      <button onclick="showScreen('terms'); closeMenu()" class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary">Terms of Service</button>
+      <div class="border-t border-gray-800 my-3"></div>
+      <button onclick="showScreen('contact'); closeMenu()" class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary">Contact Us</button>
+    </nav>
+  </div>
+
+  <!-- OVERLAY -->
+  <div id="overlay" onclick="closeMenu()" class="fixed inset-0 bg-black/60 z-40 hidden"></div>
+
+  <!-- ========== HOME SCREEN ========== -->
+  <div id="home" class="screen active">
+    <!-- Header -->
+    <header class="flex items-center justify-between p-4">
+      <button onclick="openMenu()" class="text-2xl text-white">☰</button>
+      <button class="text-xl text-white">🔔</button>
+    </header>
+
+    <div class="px-5 pb-10">
+      <!-- Logo -->
+      <div class="text-center mt-6 mb-8">
+        <div class="text-5xl mb-3">✈️</div>
+        <h1 class="text-3xl font-bold text-primary">Re-Insure</h1>
+        <p class="text-purple-400 mt-1 font-medium">Protect. Travel. Get Rewarded.</p>
+      </div>
+
+      <!-- How It Works -->
+      <div class="bg-card rounded-2xl p-5 mb-6 border border-gray-800">
+        <h2 class="text-center text-xl font-semibold text-primary mb-5">How It Works</h2>
+        <div class="space-y-4">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-full bg-primary text-black font-bold flex items-center justify-center flex-shrink-0">1</div>
+            <p class="text-primary pt-1">Purchase travel insurance through our EKTA partner link</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-full bg-primary text-black font-bold flex items-center justify-center flex-shrink-0">2</div>
+            <p class="text-primary pt-1">Complete your trip and save your confirmation</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-full bg-primary text-black font-bold flex items-center justify-center flex-shrink-0">3</div>
+            <p class="text-primary pt-1">Submit your details for a <strong>10% refund</strong>!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cashback Banner -->
+      <div class="border-2 border-yellow-400 rounded-2xl p-6 mb-6 text-center relative overflow-hidden">
+        <div class="text-4xl mb-2">🎁</div>
+        <h2 class="text-2xl font-bold text-yellow-400">Get 10% Cashback</h2>
+        <p class="text-yellow-200/80 mt-1">on every completed trip</p>
+      </div>
+
+      <!-- Main CTA -->
+      <a href="https://ektatraveling.tpk.ro/XH6fu75a" target="_blank"
+         class="block w-full bg-primary text-black font-bold text-lg py-4 rounded-2xl text-center mb-4 shadow-lg shadow-green-900/30">
+        ✈️ Purchase Insurance
+      </a>
+
+      <!-- EKTA Insurance card -->
+      <div class="bg-blue-950 border border-blue-800 rounded-2xl p-5 mb-6 text-center">
+        <h3 class="text-xl font-bold text-blue-300">EKTA Travel Insurance</h3>
+        <p class="text-blue-200/80 text-sm mt-1">Get 10% Cashback on travel insurance purchases through EKTA</p>
+      </div>
+
+      <!-- Bottom buttons -->
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="showScreen('submit')" class="bg-purple-600 hover:bg-purple-700 py-4 rounded-2xl font-semibold flex flex-col items-center gap-1">
+          <span class="text-xl">📄</span>
+          Submit Refund
+        </button>
+        <button onclick="showScreen('requests')" class="bg-purple-600 hover:bg-purple-700 py-4 rounded-2xl font-semibold flex flex-col items-center gap-1">
+          <span class="text-xl">📋</span>
+          My Requests
+        </button>
+      </div>
+
+      <!-- Footer links -->
+      <div class="text-center text-sm text-gray-500 mt-8 space-x-3">
+        <button onclick="showScreen('about')" class="hover:text-primary">About Us</button>
+        <span>|</span>
+        <button onclick="showScreen('privacy')" class="hover:text-primary">Privacy</button>
+        <span>|</span>
+        <button onclick="showScreen('terms')" class="hover:text-primary">Terms</button>
+      </div>
+      <p class="text-center text-xs text-gray-600 mt-3">© 2025 Re-Insure</p>
+    </div>
+  </div>
+
+  <!-- ========== SUBMIT REFUND SCREEN ========== -->
+  <div id="submit" class="screen">
+    <header class="flex items-center gap-4 p-4 border-b border-gray-800">
+      <button onclick="showScreen('home')" class="text-2xl text-primary">←</button>
+      <h1 class="text-xl font-bold text-primary">Submit Refund</h1>
+    </header>
+
+    <div class="p-5">
+      <div class="bg-green-950/50 border border-green-800 rounded-xl p-4 mb-6 text-sm text-green-300">
+        <strong>ℹ️</strong> After your trip is completed, upload your confirmation with Booking ID to receive your 10% cashback via PayPal. The confirmation can be found in your email – download or screenshot it and upload it here.
+      </div>
+
+      <form id="refundForm" class="space-y-5" onsubmit="handleSubmit(event)">
+        <div>
+          <label class="block text-primary font-medium mb-1">Your Name *</label>
+          <input type="text" required placeholder="Enter your full name"
+                 class="w-full bg-card border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-primary" />
+        </div>
+
+        <div>
+          <label class="block text-primary font-medium mb-1">Confirmation / Booking ID *</label>
+          <input type="text" required placeholder="Enter your Booking ID"
+                 class="w-full bg-card border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-primary" />
+        </div>
+
+        <div>
+          <label class="block text-primary font-medium mb-1">PayPal Email *</label>
+          <input type="email" required placeholder="Enter your PayPal email"
+                 class="w-full bg-card border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-primary" />
+        </div>
+
+        <div>
+          <label class="block text-primary font-medium mb-1">Invoice / Confirmation Upload *</label>
+          <p class="text-sm text-gray-400 mb-3">Find your confirmation in your email. Download or screenshot it.</p>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="bg-card border border-gray-700 rounded-xl p-4 text-center cursor-pointer hover:border-primary">
+              <input type="file" accept="image/*" class="hidden" />
+              <div class="text-2xl mb-1">📷</div>
+              <span class="text-sm text-primary">Photo</span>
+            </label>
+            <label class="bg-card border border-gray-700 rounded-xl p-4 text-center cursor-pointer hover:border-primary">
+              <input type="file" accept=".pdf,.jpg,.png" class="hidden" />
+              <div class="text-2xl mb-1">📄</div>
+              <span class="text-sm text-primary">Document</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-primary text-black font-bold py-4 rounded-2xl text-lg mt-4">
+          ▶ Submit Refund Request
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== MY REQUESTS SCREEN ========== -->
+  <div id="requests" class="screen">
+    <header class="flex items-center gap-4 p-4 border-b border-gray-800">
+      <button onclick="showScreen('home')" class="text-2xl text-primary">←</button>
+      <h1 class="text-xl font-bold text-primary">My Requests</h1>
+    </header>
+
+    <div class="p-5">
+      <div class="bg-card rounded-2xl p-5 border border-gray-800">
+        <h2 class="text-xl font-semibold text-primary mb-2">Look Up Your Request</h2>
+        <p class="text-gray-400 text-sm mb-5">Enter the name and Booking ID you used when submitting your refund request.</p>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-primary font-medium mb-1">Your Name</label>
+            <input type="text" placeholder="Enter your name"
+                   class="w-full bg-black border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-primary" />
+          </div>
+          <div>
+            <label class="block text-primary font-medium mb-1">Booking ID</label>
+            <input type="text" placeholder="Enter your Booking ID"
+                   class="w-full bg-black border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-primary" />
+          </div>
+          <button onclick="alert('Lookup feature coming soon – connect a backend later')"
+                  class="w-full bg-primary text-black font-bold py-3.5 rounded-xl">
+            🔍 Look Up Request
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Simple placeholder pages -->
+  <div id="about" class="screen p-6">
+    <button onclick="showScreen('home')" class="text-primary mb-4">← Back</button>
+    <h1 class="text-2xl font-bold text-primary mb-4">About Us</h1>
+    <p class="text-gray-300 leading-relaxed">Re-Insure helps travelers save money by offering cashback on travel insurance purchased through our partner EKTA. Book smart, travel safe, get rewarded.</p>
+  </div>
+
+  <div id="privacy" class="screen p-6">
+    <button onclick="showScreen('home')" class="text-primary mb-4">← Back</button>
+    <h1 class="text-2xl font-bold text-primary mb-4">Privacy Policy</h1>
+    <p class="text-gray-300">We only collect the information needed to process your cashback (name, booking ID, PayPal email, and confirmation). We never sell your data.</p>
+  </div>
+
+  <div id="terms" class="screen p-6">
+    <button onclick="showScreen('home')" class="text-primary mb-4">← Back</button>
+    <h1 class="text-2xl font-bold text-primary mb-4">Terms of Service</h1>
+    <p class="text-gray-300">Cashback is paid after trip completion and successful verification of your booking. Processing usually takes 7–14 days after approval.</p>
+  </div>
+
+  <div id="contact" class="screen p-6">
+    <button onclick="showScreen('home')" class="text-primary mb-4">← Back</button>
+    <h1 class="text-2xl font-bold text-primary mb-4">Contact Us</h1>
+    <p class="text-gray-300">Email: support@re-insure.com</p>
+  </div>
+
+  <script>
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    function openMenu() {
+      document.getElementById('sideMenu').classList.add('menu-open');
+      document.getElementById('overlay').classList.remove('hidden');
+    }
+
+    function closeMenu() {
+      document.getElementById('sideMenu').classList.remove('menu-open');
+      document.getElementById('overlay').classList.add('hidden');
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      alert('Refund request submitted! (This is a demo – connect to a backend or Google Form later)');
+      // Later you can send the form data to a Google Form, Formspree, Supabase, etc.
+    }
+  </script>
+</body>
+              </html>
