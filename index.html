@@ -159,60 +159,67 @@
     </div>
   </div>
 
-  <!-- ========== SUBMIT REFUND SCREEN ========== -->
-  <div id="submit" class="screen">
-    <header class="flex items-center gap-4 p-4 border-b border-gray-800">
-      <button onclick="showScreen('home')" class="text-2xl text-primary">←</button>
-      <h1 class="text-xl font-bold text-primary">Submit Refund</h1>
-    </header>
+<!-- ========== SUBMIT REFUND SCREEN ========== -->
+<div id="submit" class="screen">
+  <header class="flex items-center gap-4 p-4 border-b border-gray-800">
+    <button onclick="showScreen('home')" class="text-2xl text-primary">←</button>
+    <h1 class="text-xl font-bold text-primary">Submit Refund</h1>
+  </header>
 
-    <div class="p-5">
-      <div class="bg-green-950/50 border border-green-800 rounded-xl p-4 mb-6 text-sm text-green-300">
-        <strong>ℹ️</strong> After your trip is completed, upload your confirmation with Booking ID to receive your 10% cashback via PayPal. The confirmation can be found in your email – download or screenshot it and upload it here.
+  <div class="p-5">
+    <div class="bg-green-950/50 border border-green-800 rounded-xl p-4 mb-6 text-sm text-green-300">
+      <strong>ℹ️</strong> After your trip is completed, upload your confirmation with Booking ID to receive your 10% cashback via PayPal. The confirmation can be found in your email – download or screenshot it and upload it here.
+    </div>
+
+    <!-- IMPORTANT: Replace YOUR_FORMSPREE_ENDPOINT with the real one from Formspree -->
+    <form action="https://formspree.io/f/YOUR_FORMSPREE_ENDPOINT" method="POST" enctype="multipart/form-data" class="space-y-5">
+      
+      <!-- Hidden fields so you know where it came from -->
+      <input type="hidden" name="_subject" value="New Re-Insure Refund Request">
+      <input type="hidden" name="_next" value="https://YOUR-USERNAME.github.io/re-insure/?submitted=true">
+      <input type="text" name="_gotcha" style="display:none"> <!-- spam protection -->
+
+      <div>
+        <label class="block text-primary font-medium mb-1">Your Name *</label>
+        <input type="text" name="name" required placeholder="Enter your full name"
+               class="w-full bg-card border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-primary" />
       </div>
 
-      <form id="refundForm" class="space-y-5" onsubmit="handleSubmit(event)">
-        <div>
-          <label class="block text-primary font-medium mb-1">Your Name *</label>
-          <input type="text" required placeholder="Enter your full name"
-                 class="w-full bg-card border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-primary" />
-        </div>
+      <div>
+        <label class="block text-primary font-medium mb-1">Confirmation / Booking ID *</label>
+        <input type="text" name="booking_id" required placeholder="Enter your Booking ID"
+               class="w-full bg-card border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-primary" />
+      </div>
 
-        <div>
-          <label class="block text-primary font-medium mb-1">Confirmation / Booking ID *</label>
-          <input type="text" required placeholder="Enter your Booking ID"
-                 class="w-full bg-card border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-primary" />
-        </div>
+      <div>
+        <label class="block text-primary font-medium mb-1">PayPal Email *</label>
+        <input type="email" name="paypal_email" required placeholder="Enter your PayPal email"
+               class="w-full bg-card border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-primary" />
+      </div>
 
-        <div>
-          <label class="block text-primary font-medium mb-1">PayPal Email *</label>
-          <input type="email" required placeholder="Enter your PayPal email"
-                 class="w-full bg-card border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-primary" />
+      <div>
+        <label class="block text-primary font-medium mb-1">Invoice / Confirmation Upload *</label>
+        <p class="text-sm text-gray-400 mb-3">Find your confirmation in your email. Download or screenshot it.</p>
+        <div class="grid grid-cols-2 gap-3">
+          <label class="bg-card border border-gray-700 rounded-xl p-4 text-center cursor-pointer hover:border-primary">
+            <input type="file" name="photo" accept="image/*" class="hidden" />
+            <div class="text-2xl mb-1">📷</div>
+            <span class="text-sm text-primary">Photo</span>
+          </label>
+          <label class="bg-card border border-gray-700 rounded-xl p-4 text-center cursor-pointer hover:border-primary">
+            <input type="file" name="document" accept=".pdf,.jpg,.png,.jpeg" class="hidden" />
+            <div class="text-2xl mb-1">📄</div>
+            <span class="text-sm text-primary">Document</span>
+          </label>
         </div>
+      </div>
 
-        <div>
-          <label class="block text-primary font-medium mb-1">Invoice / Confirmation Upload *</label>
-          <p class="text-sm text-gray-400 mb-3">Find your confirmation in your email. Download or screenshot it.</p>
-          <div class="grid grid-cols-2 gap-3">
-            <label class="bg-card border border-gray-700 rounded-xl p-4 text-center cursor-pointer hover:border-primary">
-              <input type="file" accept="image/*" class="hidden" />
-              <div class="text-2xl mb-1">📷</div>
-              <span class="text-sm text-primary">Photo</span>
-            </label>
-            <label class="bg-card border border-gray-700 rounded-xl p-4 text-center cursor-pointer hover:border-primary">
-              <input type="file" accept=".pdf,.jpg,.png" class="hidden" />
-              <div class="text-2xl mb-1">📄</div>
-              <span class="text-sm text-primary">Document</span>
-            </label>
-          </div>
-        </div>
-
-        <button type="submit" class="w-full bg-primary text-black font-bold py-4 rounded-2xl text-lg mt-4">
-          ▶ Submit Refund Request
-        </button>
-      </form>
-    </div>
+      <button type="submit" class="w-full bg-primary text-black font-bold py-4 rounded-2xl text-lg mt-4">
+        ▶ Submit Refund Request
+      </button>
+    </form>
   </div>
+</div>
 
   <!-- ========== MY REQUESTS SCREEN ========== -->
   <div id="requests" class="screen">
