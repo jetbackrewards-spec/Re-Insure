@@ -29,14 +29,14 @@
 <body class="min-h-screen bg-dark text-white">
 
 <!-- SIDE MENU -->
-<div id="sideMenu" class="fixed inset-y-0 left-0 w-72 bg-black z-50 transform -translate-x-full transition-transform duration-300 border-r border-gray-800">
+<div id="sideMenu"
+     class="fixed inset-y-0 left-0 w-72 bg-black z-50 transform -translate-x-full transition-transform duration-300 border-r border-gray-800">
 
   <div class="flex items-center justify-between p-5 border-b border-gray-800">
     <h2 class="text-primary text-xl font-bold">Re-Insure</h2>
-    
-    <button 
-      onclick="closeMenu()" 
-      class="text-gray-400 text-2xl">
+
+    <button id="closeMenuBtn"
+            class="text-gray-400 text-2xl">
       &times;
     </button>
   </div>
@@ -44,41 +44,34 @@
   <nav class="p-4 space-y-1">
 
     <!-- BOOK NOW -->
-    <a 
-      href="https://ektatraveling.tpk.ro/XH6fu75a"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="block w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary font-medium">
+    <a href="https://ektatraveling.tpk.ro/XH6fu75a"
+       class="block w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary font-medium">
       Book Now
     </a>
 
     <!-- ABOUT US -->
-    <button 
-      onclick="showScreen('about'); closeMenu()" 
-      class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary">
+    <button data-screen="about"
+            class="menu-link w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary">
       About Us
     </button>
 
     <!-- PRIVACY POLICY -->
-    <button 
-      onclick="showScreen('privacy'); closeMenu()" 
-      class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary">
+    <button data-screen="privacy"
+            class="menu-link w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary">
       Privacy Policy
     </button>
 
     <!-- TERMS OF SERVICE -->
-    <button 
-      onclick="showScreen('terms'); closeMenu()" 
-      class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary">
+    <button data-screen="terms"
+            class="menu-link w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary">
       Terms of Service
     </button>
 
     <div class="border-t border-gray-800 my-3"></div>
 
     <!-- CONTACT US -->
-    <button 
-      onclick="showScreen('contact'); closeMenu()" 
-      class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary">
+    <button data-screen="contact"
+            class="menu-link w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary">
       Contact Us
     </button>
 
