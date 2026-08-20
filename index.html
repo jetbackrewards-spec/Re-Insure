@@ -175,14 +175,20 @@
       action="https://formspree.io/f/mbgrwgna" 
       method="POST"
       class="space-y-5"
+      id="refundForm"
     >
-      <!-- Makes the email subject clear -->
       <input type="hidden" name="_subject" value="New Re-Insure Refund Request">
       <input type="text" name="_gotcha" style="display:none">
 
       <!-- Full Name -->
       <div>
-        <label class="block text-primary font-medium mb-1">Full Name *</label>
+        <div class="flex items-center gap-2 mb-1">
+          <label class="text-primary font-medium">Full Name *</label>
+          <button type="button" onclick="toggleInfo('info-name')" class="text-primary text-sm">ℹ️</button>
+        </div>
+        <div id="info-name" class="hidden text-xs text-gray-400 bg-gray-900 rounded-lg p-3 mb-2">
+          Please put the same name used during the booking.
+        </div>
         <input type="text" name="Full Name" required 
                placeholder="Enter your full name"
                class="w-full bg-card border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-primary" />
@@ -190,24 +196,56 @@
 
       <!-- Policy Number -->
       <div>
-        <label class="block text-primary font-medium mb-1">Policy Number *</label>
+        <div class="flex items-center gap-2 mb-1">
+          <label class="text-primary font-medium">Policy Number *</label>
+          <button type="button" onclick="toggleInfo('info-policy')" class="text-primary text-sm">ℹ️</button>
+        </div>
+        <div id="info-policy" class="hidden text-xs text-gray-400 bg-gray-900 rounded-lg p-3 mb-2">
+          This is the policy number issued by the insurance provider and can be located on the confirmation email or on the invoice you received.
+        </div>
         <input type="text" name="Policy Number" required 
                placeholder="Enter your policy number"
                class="w-full bg-card border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-primary" />
       </div>
 
+      <!-- Purchase Amount -->
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <label class="text-primary font-medium">Purchase Amount *</label>
+          <button type="button" onclick="toggleInfo('info-amount')" class="text-primary text-sm">ℹ️</button>
+        </div>
+        <div id="info-amount" class="hidden text-xs text-gray-400 bg-gray-900 rounded-lg p-3 mb-2">
+          This is the total amount spent on EKTA Insurance. Find the amount on your confirmation email or receipt you received from EKTA.
+        </div>
+        <input type="number" name="Purchase Amount" required step="0.01" min="0"
+               placeholder="e.g. 89.99"
+               class="w-full bg-card border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-primary" />
+      </div>
+
       <!-- Communication Email -->
       <div>
-        <label class="block text-primary font-medium mb-1">Communication Email Address *</label>
-        <input type="email" name="Communication Email" required 
+        <div class="flex items-center gap-2 mb-1">
+          <label class="text-primary font-medium">Communication Email *</label>
+          <button type="button" onclick="toggleInfo('info-email')" class="text-primary text-sm">ℹ️</button>
+        </div>
+        <div id="info-email" class="hidden text-xs text-gray-400 bg-gray-900 rounded-lg p-3 mb-2">
+          This is the email address used to contact you with details regarding your refund request status or completion.
+        </div>
+        <input type="email" name="Communication Email" required id="commEmail"
                placeholder="Enter your email address"
                class="w-full bg-card border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-primary" />
       </div>
 
       <!-- PayPal Account -->
       <div>
-        <label class="block text-primary font-medium mb-1">PayPal Account *</label>
-        <input type="email" name="PayPal Account" required 
+        <div class="flex items-center gap-2 mb-1">
+          <label class="text-primary font-medium">PayPal Account <span id="paypalRequired">*</span></label>
+          <button type="button" onclick="toggleInfo('info-paypal')" class="text-primary text-sm">ℹ️</button>
+        </div>
+        <div id="info-paypal" class="hidden text-xs text-gray-400 bg-gray-900 rounded-lg p-3 mb-2">
+          This is the email associated with your PayPal account where you will receive 10% cashback as per the amount specified.
+        </div>
+        <input type="email" name="PayPal Account" id="paypalEmail"
                placeholder="Enter your PayPal email"
                class="w-full bg-card border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:border-primary" />
       </div>
@@ -215,7 +253,7 @@
       <!-- Checkbox -->
       <div class="flex items-center gap-3">
         <input type="checkbox" name="PayPal same as email" value="Yes" id="sameEmail"
-               class="w-5 h-5 accent-primary">
+               class="w-5 h-5 accent-primary" onchange="togglePayPalRequired()">
         <label for="sameEmail" class="text-primary text-sm">
           PayPal account is the same as my communication email
         </label>
@@ -228,6 +266,38 @@
     </form>
   </div>
 </div>
+
+<script>
+  // Toggle info boxes
+  function toggleInfo(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('hidden');
+  }
+
+  // Make PayPal field optional when checkbox is checked
+  function togglePayPalRequired() {
+    const checkbox = document.getElementById('sameEmail');
+    const paypalInput = document.getElementById('paypalEmail');
+    const requiredStar = document.getElementById('paypalRequired');
+    const commEmail = document.getElementById('commEmail');
+
+    if (checkbox.checked) {
+      paypalInput.removeAttribute('required');
+      paypalInput.value = commEmail.value; // auto-fill
+      requiredStar.style.display = 'none';
+    } else {
+      paypalInput.setAttribute('required', 'required');
+      requiredStar.style.display = 'inline';
+    }
+  }
+
+  // Also update PayPal when communication email changes (if checkbox is checked)
+  document.getElementById('commEmail')?.addEventListener('input', function() {
+    if (document.getElementById('sameEmail').checked) {
+      document.getElementById('paypalEmail').value = this.value;
+    }
+  });
+</script>
 
   <!-- ========== MY REQUESTS SCREEN ========== -->
   <div id="requests" class="screen">
@@ -308,6 +378,6 @@
       alert('Refund request submitted! (This is a demo – connect to a backend or Google Form later)');
       // Later you can send the form data to a Google Form, Formspree, Supabase, etc.
     }
-  </script>//
+  </script>
 </body>
 </html>
