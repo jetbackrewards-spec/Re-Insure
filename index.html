@@ -28,23 +28,62 @@
 </head>
 <body class="min-h-screen bg-dark text-white">
 
-  <!-- SIDE MENU -->
-  <div id="sideMenu" class="fixed inset-y-0 left-0 w-72 bg-black z-50 transform -translate-x-full transition-transform duration-300 border-r border-gray-800">
-    <div class="flex items-center justify-between p-5 border-b border-gray-800">
-      <h2 class="text-primary text-xl font-bold">Re-Insure</h2>
-      <button onclick="closeMenu()" class="text-gray-400 text-2xl">&times;</button>
-    </div>
-    <nav class="p-4 space-y-1">
-      <button onclick="showScreen('home'); closeMenu()" class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary font-medium">Book Now</button>
-     <button onclick="window.open('https://ektatraveling.tpk.ro/XH6fu75a', '_blank')"
-  class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary font-medium">Book Now</button>      
-      <button onclick="showScreen('about'); closeMenu()" class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary">About Us</button>
-      <button onclick="showScreen('privacy'); closeMenu()" class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary">Privacy Policy</button>
-      <button onclick="showScreen('terms'); closeMenu()" class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary">Terms of Service</button>
-      <div class="border-t border-gray-800 my-3"></div>
-      <button onclick="showScreen('contact'); closeMenu()" class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary">Contact Us</button>
-    </nav>
+<!-- SIDE MENU -->
+<div id="sideMenu" class="fixed inset-y-0 left-0 w-72 bg-black z-50 transform -translate-x-full transition-transform duration-300 border-r border-gray-800">
+
+  <div class="flex items-center justify-between p-5 border-b border-gray-800">
+    <h2 class="text-primary text-xl font-bold">Re-Insure</h2>
+    
+    <button 
+      onclick="closeMenu()" 
+      class="text-gray-400 text-2xl">
+      &times;
+    </button>
   </div>
+
+  <nav class="p-4 space-y-1">
+
+    <!-- BOOK NOW -->
+    <a 
+      href="https://ektatraveling.tpk.ro/XH6fu75a"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="block w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary font-medium">
+      Book Now
+    </a>
+
+    <!-- ABOUT US -->
+    <button 
+      onclick="showScreen('about'); closeMenu()" 
+      class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary">
+      About Us
+    </button>
+
+    <!-- PRIVACY POLICY -->
+    <button 
+      onclick="showScreen('privacy'); closeMenu()" 
+      class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary">
+      Privacy Policy
+    </button>
+
+    <!-- TERMS OF SERVICE -->
+    <button 
+      onclick="showScreen('terms'); closeMenu()" 
+      class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary">
+      Terms of Service
+    </button>
+
+    <div class="border-t border-gray-800 my-3"></div>
+
+    <!-- CONTACT US -->
+    <button 
+      onclick="showScreen('contact'); closeMenu()" 
+      class="w-full text-left py-3 px-4 rounded-lg hover:bg-gray-900 text-primary">
+      Contact Us
+    </button>
+
+  </nav>
+</div>
 
   <!-- OVERLAY -->
   <div id="overlay" onclick="closeMenu()" class="fixed inset-0 bg-black/60 z-40 hidden"></div>
