@@ -308,11 +308,6 @@
       alert('Refund request submitted! (This is a demo – connect to a backend or Google Form later)');
       // Later you can send the form data to a Google Form, Formspree, Supabase, etc.
     }
-  </script>// Show success message after Formspree redirect
-if (window.location.search.includes('submitted=true')) {
-  alert('✅ Your refund request has been submitted successfully! We will process it shortly.');
-  // Clean the URL
-  window.history.replaceState({}, document.title, window.location.pathname);
-}
+  </script>//
 </body>
 </html>
